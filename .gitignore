@@ -1,0 +1,6 @@
+﻿__pycache__/
+*.pyc
+.venv/
+.env
+TREC_06.csv
+phishing_predictions*.csv
