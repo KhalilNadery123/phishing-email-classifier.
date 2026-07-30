@@ -1,21 +1,77 @@
 ﻿# Phishing Email Classifier
 
-This project reads a CSV file of emails and asks OpenAI to decide whether each email looks like:
+This project helps you check emails and decide if they look like phishing emails or normal emails.
+
+A phishing email is a fake or dangerous email that tries to trick someone.
+
+This project can use one of these AI services:
+
+- OpenAI
+- Google AI
+- Meta AI
+
+You choose which one you want to use.
+
+## What This Project Does
+
+The project reads a spreadsheet-style file called a CSV file.
+
+Each row in the file is one email.
+
+The program sends each email to the AI service you choose. The AI answers with one of these two words:
 
 - `phishing`
 - `legitimate`
 
-It saves the answers in a new CSV file and then prints simple scores, like accuracy and F1 score.
+Then the program saves the answers into a new CSV file.
 
-## What You Need
+## Files In This Project
 
-Before using this project, you need:
+### `classify_emails.py`
+
+This is the main program.
+
+This is the file that checks the emails.
+
+### `requirements.txt`
+
+This tells Python what extra tools it needs to install.
+
+### `.env.example`
+
+This shows the names of the API keys.
+
+Do not put real private keys on GitHub.
+
+### `.gitignore`
+
+This helps stop private files, datasets, and result files from being uploaded by mistake.
+
+### `README.md`
+
+This is the instruction file you are reading now.
+
+## What You Need Before Starting
+
+You need three things:
 
 1. Python installed on your computer.
-2. An OpenAI API key.
-3. A CSV file named `TREC_06.csv`.
+2. A CSV file of emails.
+3. An API key for OpenAI, Google AI, or Meta AI.
 
-The CSV file should have these columns if possible:
+You only need one API key if you only want to use one AI service.
+
+## Your CSV File
+
+The easiest file name to use is:
+
+```bash
+TREC_06.csv
+```
+
+Put this CSV file in the same folder as `classify_emails.py`.
+
+The CSV should have these columns if possible:
 
 - `sender`
 - `receiver`
@@ -27,285 +83,279 @@ The CSV file should have these columns if possible:
 
 The `label` column should use:
 
-- `1` for phishing emails
-- `0` for legitimate emails
+- `1` for phishing
+- `0` for legitimate
 
-## How To Use It
+If some columns are missing, the program tries to continue by using blank text.
 
-### 1. Download This Project
+## Step 1: Download The Project
 
-On GitHub, press the green **Code** button, then press **Download ZIP**.
+On GitHub:
 
-Unzip the folder and open it on your computer.
+1. Click the green **Code** button.
+2. Click **Download ZIP**.
+3. Unzip the folder.
+4. Open the folder on your computer.
 
-### 2. Put Your CSV File In The Folder
+## Step 2: Install The Needed Tools
 
-Place your email CSV file inside this project folder.
+Open a terminal in the project folder.
 
-The easiest name to use is:
-
-```bash
-TREC_06.csv
-```
-
-### 3. Install The Needed Python Packages
-
-Open a terminal in the project folder and run:
+Then run:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-This installs the helper tools the program needs.
+This installs the Python tools the project needs.
 
-### 4. Add Your OpenAI API Key
+## Step 3: Add Your API Key
 
-The program needs your OpenAI API key so it can ask OpenAI to classify the emails.
+An API key is like a password for an AI service.
+
+Do not share it with other people.
+
+Do not upload it to GitHub.
+
+### If You Want To Use OpenAI
 
 On Windows PowerShell, run:
 
 ```powershell
-$env:OPENAI_API_KEY="paste_your_real_api_key_here"
+$env:OPENAI_API_KEY="paste_your_openai_api_key_here"
 ```
 
-On Mac or Linux, run:
+### If You Want To Use Google AI
+
+On Windows PowerShell, run:
+
+```powershell
+$env:GEMINI_API_KEY="paste_your_google_ai_api_key_here"
+```
+
+### If You Want To Use Meta AI
+
+On Windows PowerShell, run:
+
+```powershell
+$env:LLAMA_API_KEY="paste_your_meta_ai_api_key_here"
+```
+
+## Step 4: Test With Only 5 Emails First
+
+This is very important.
+
+AI services can cost money, so always test with a small number first.
+
+### Test OpenAI
 
 ```bash
-export OPENAI_API_KEY="paste_your_real_api_key_here"
+python classify_emails.py --provider openai --limit 5
 ```
 
-Do not share your API key publicly. Do not paste your real API key into GitHub.
-
-### 5. Run A Small Test First
-
-Start with only 5 emails:
+### Test Google AI
 
 ```bash
-python classify_emails.py --limit 5
+python classify_emails.py --provider google_ai --limit 5
 ```
 
-This is cheaper and safer than running the whole file immediately.
-
-### 6. Run The Full File
-
-When the small test works, run:
+### Test Meta AI
 
 ```bash
-python classify_emails.py
+python classify_emails.py --provider meta_ai --limit 5
 ```
 
-The program will create this file:
+If the test works, you can run more emails.
+
+## Step 5: Run The Full CSV File
+
+### Use OpenAI
 
 ```bash
-phishing_predictions.csv
+python classify_emails.py --provider openai
 ```
 
-That file contains the real label, the OpenAI prediction, and the email subject.
+### Use Google AI
 
-## Useful Options
+```bash
+python classify_emails.py --provider google_ai
+```
+
+### Use Meta AI
+
+```bash
+python classify_emails.py --provider meta_ai
+```
+
+## What File Gets Created
+
+The program creates a results file.
+
+Example results files:
+
+```bash
+phishing_predictions_openai.csv
+phishing_predictions_google_ai.csv
+phishing_predictions_meta_ai.csv
+```
+
+Open the results file to see what the AI predicted.
+
+The results file includes:
+
+- the row number
+- the real answer from the dataset
+- the AI answer
+- the AI service used
+- the model used
+- the email subject
+
+## Simple Examples
 
 Use a different CSV file:
 
 ```bash
-python classify_emails.py --csv my_emails.csv
+python classify_emails.py --csv my_emails.csv --provider openai
 ```
 
-Save results with a different name:
+Only check 20 emails:
 
 ```bash
-python classify_emails.py --output my_results.csv
+python classify_emails.py --provider google_ai --limit 20
 ```
 
-Only classify 20 emails:
+Save the results with your own file name:
 
 ```bash
-python classify_emails.py --limit 20
+python classify_emails.py --provider meta_ai --output my_results.csv
 ```
 
-Use a different model:
+## Important Parts Of The Code In Plain English
+
+### Choosing The AI Service
+
+```python
+--provider openai
+--provider google_ai
+--provider meta_ai
+```
+
+This tells the program which AI service to use.
+
+### API Keys
+
+```python
+OPENAI_API_KEY
+GEMINI_API_KEY
+LLAMA_API_KEY
+```
+
+These are private keys.
+
+The program needs one of them so it can talk to the AI service.
+
+### Reading The Email File
+
+```python
+load_emails(args.csv)
+```
+
+This opens your CSV file and prepares the email text.
+
+### Turning Numbers Into Words
+
+```python
+1 = phishing
+0 = legitimate
+```
+
+The dataset may use numbers.
+
+The program changes the numbers into words so the result is easier to understand.
+
+### Sending An Email To AI
+
+```python
+classify_email(...)
+```
+
+This sends one email to the AI service.
+
+The AI decides if it is phishing or legitimate.
+
+### Saving The Results
+
+```python
+to_csv(...)
+```
+
+This saves the answers into a CSV file.
+
+The program saves after every email, so if something stops, you do not lose all progress.
+
+### Showing The Score
+
+At the end, the program prints scores like:
+
+- Accuracy
+- Precision
+- Recall
+- F1
+
+In simple words, these scores show how well the AI did.
+
+## Common Problems And Fixes
+
+### Problem: `OPENAI_API_KEY is missing`
+
+You chose OpenAI, but the OpenAI key is not set.
+
+Set the OpenAI key and try again.
+
+### Problem: `GEMINI_API_KEY is missing`
+
+You chose Google AI, but the Google AI key is not set.
+
+Set the Gemini/Google AI key and try again.
+
+### Problem: `LLAMA_API_KEY is missing`
+
+You chose Meta AI, but the Meta AI key is not set.
+
+Set the Llama/Meta AI key and try again.
+
+### Problem: `No such file or directory: TREC_06.csv`
+
+The CSV file is missing or has a different name.
+
+Put the CSV file in the project folder, or use:
 
 ```bash
-python classify_emails.py --model gpt-4.1-mini
+python classify_emails.py --csv your_file_name.csv --provider openai
 ```
 
-## What The Files Mean
+### Problem: It Is Taking Too Long
 
-### `classify_emails.py`
-
-This is the main program. It does all the work.
-
-### `requirements.txt`
-
-This lists the Python packages the project needs.
-
-### `.gitignore`
-
-This tells GitHub not to upload private or messy files, like your API key file, your CSV dataset, and prediction results.
-
-### `.env.example`
-
-This is an example file that shows where an API key would go. It is only an example. Do not put your real key in a public GitHub repo.
-
-## Critical Parts Of The Code, Explained Simply
-
-### 1. Connecting To OpenAI
-
-```python
-client = OpenAI()
-```
-
-This creates the connection to OpenAI.
-
-The program expects your API key to be stored on your computer as `OPENAI_API_KEY`.
-
-Think of the API key like a password. The code needs it, but it should not be posted online.
-
-### 2. Checking The API Key
-
-```python
-check_api_key(client, args.model)
-```
-
-Before reading all the emails, the program sends one tiny test message to OpenAI.
-
-If this fails, the program stops early. That way, you do not waste time trying to classify emails when the key is not working.
-
-### 3. Reading The CSV File
-
-```python
-emails = load_emails(args.csv)
-```
-
-This opens the CSV file and prepares the email data.
-
-It also fills in missing columns with blank text. That helps prevent the program from crashing if one column is missing.
-
-### 4. Changing `1` And `0` Into Words
-
-```python
-LABEL_MAP = {
-    "1": "phishing",
-    "1.0": "phishing",
-    "0": "legitimate",
-    "0.0": "legitimate",
-}
-```
-
-Many datasets use numbers instead of words.
-
-This project changes:
-
-- `1` into `phishing`
-- `0` into `legitimate`
-
-That makes the results easier to read.
-
-### 5. Building One Email Message
-
-```python
-df["text"] = (
-    "Sender: " + df["sender"] + "\n"
-    + "Receiver: " + df["receiver"] + "\n"
-    + "Date: " + df["date"] + "\n"
-    + "Subject: " + df["subject"] + "\n\n"
-    + "Body: " + df["body"] + "\n\n"
-    + "URLs: " + df["urls"]
-)
-```
-
-This combines the sender, receiver, subject, body, and URLs into one block of text.
-
-That block is what OpenAI reads.
-
-### 6. Asking OpenAI To Classify One Email
-
-```python
-prediction = classify_email(client, row["text"], args.model)
-```
-
-This sends one email to OpenAI and asks:
-
-Is this email phishing or legitimate?
-
-The program tells OpenAI to answer with only one word.
-
-### 7. Saving Progress After Every Email
-
-```python
-pd.DataFrame(results).to_csv(args.output, index=False)
-```
-
-This saves the results after every email.
-
-This is important because the full dataset can take a long time. If the program stops halfway, you still keep the work that was already finished.
-
-### 8. Waiting A Little Between Emails
-
-```python
-time.sleep(args.pause)
-```
-
-This makes the program wait a tiny bit after each email.
-
-That helps reduce API rate-limit problems.
-
-### 9. Measuring Accuracy
-
-```python
-print_scores(results_df)
-```
-
-This compares the real answers from the dataset with OpenAI's predictions.
-
-It prints:
-
-- Accuracy: how often the prediction was correct.
-- Precision: when it says phishing, how often it is right.
-- Recall: how many real phishing emails it found.
-- F1: a combined score for precision and recall.
-
-## Important Warning About Cost
-
-Every email sent to OpenAI may cost money.
-
-That is why you should test with:
-
-```bash
-python classify_emails.py --limit 5
-```
-
-before running the full dataset.
-
-## Common Problems
-
-### `OPENAI_API_KEY is missing`
-
-Your API key is not set.
-
-Set it again using the command in the API key section above.
-
-### `No such file or directory: TREC_06.csv`
-
-The CSV file is not in the project folder, or it has a different name.
-
-Move the file into the folder or run:
-
-```bash
-python classify_emails.py --csv your_file_name.csv
-```
-
-### The Program Is Taking A Long Time
-
-That is normal for a large email dataset.
+Large email files take time.
 
 Try a smaller test:
 
 ```bash
-python classify_emails.py --limit 10
+python classify_emails.py --provider openai --limit 10
 ```
 
-## Privacy Note
+## Privacy Warning
 
-This project sends email text to OpenAI for classification.
+This project sends email text to the AI service you choose.
 
-Do not use private, sensitive, or confidential emails unless you are allowed to send that data to OpenAI.
+Do not use private or sensitive emails unless you are allowed to send that data to that AI service.
+
+## Cost Warning
+
+AI services can cost money.
+
+Always test with a small number first:
+
+```bash
+python classify_emails.py --provider openai --limit 5
+```
